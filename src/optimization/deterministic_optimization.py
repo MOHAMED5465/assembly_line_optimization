@@ -25,7 +25,7 @@ def deterministic_optimization(data_dir:str, with_plots=False, plots_dir:str|Non
     takt = generic[generic.index=="Takt"]['Value'].values
     horizon = generic[generic.index=="Horizon"]['Value'].values
     lost_sale_penalty = generic[generic.index=="LostSalePenalty"]['Value'].values
-    years = [i+1 for i in range(10)]
+    years = list(range(1, duration_operation_year.shape[1] + 1))
     duration_year_seconds = 24*3600*365
     # operations
     resource_group = operations['Resource Group'].unique()
@@ -46,7 +46,7 @@ def deterministic_optimization(data_dir:str, with_plots=False, plots_dir:str|Non
         pulp.lpSum([Y[e] * purshasing_cost[e] for e in equipement_id]) +
         pulp.lpSum([X[e][g][y] * operation_cost[e] for e in equipement_id for g in resource_group for y in years]) -
         pulp.lpSum([Y[e] * salvage_cost[e] for e in equipement_id ]) +
-        pulp.lpSum([M[y] * duration_year_seconds * lost_sale_penalty[0] for y in years])
+        pulp.lpSum([M[y] * (takt[0]**2) * lost_sale_penalty[0] for y in years])
     )
 
     ## constraints

@@ -117,7 +117,7 @@ def _solve_model(data, durations, solver=None, fixed_y=None):
         for yr in years for s in scenarios
     )
     second_stage_shortfall = pulp.lpSum(
-        M[yr][s] * data["duration_year_seconds"] * data["lost_sale_penalty"] / n
+        M[yr][s] * (data["takt"]**2) * data["lost_sale_penalty"] / n
         for yr in years for s in scenarios
     )
     problem += first_stage + second_stage_operation + second_stage_shortfall
@@ -146,7 +146,11 @@ def _solve_model(data, durations, solver=None, fixed_y=None):
             for s in scenarios:
                 problem += M[yr][s] >= 1 / data["takt"] - F[g][yr][s]
 
+    print(f"Solving MILP ({n} scenarios, {len(problem.variables())} variables, "
+          f"{len(problem.constraints)} constraints)...", flush=True)
     problem.solve(solver if solver is not None else pulp.PULP_CBC_CMD(msg=False))
+    print(f"  Status: {pulp.LpStatus[problem.status]} | "
+          f"Objective: {pulp.value(problem.objective):,.2f}", flush=True)
     if problem.status != pulp.LpStatusOptimal:
         raise RuntimeError(f"Optimization failed: {pulp.LpStatus[problem.status]}")
     return {
@@ -198,6 +202,8 @@ def _extract_convergence_data(data, scenario_counts, n_replications, sigma_ratio
     rows = []
     for distribution in ("uniform", "truncated_normal"):
         for n in scenario_counts:
+            print(f"SAA convergence: {distribution}, {n} scenarios "
+                  f"({n_replications} replications)", flush=True)
             for rep in range(n_replications):
                 samples = generate_scenarios(data["durations"], n, distribution, sigma_ratio, rng)
                 solution = _solve_model(data, samples, solver)
@@ -233,8 +239,10 @@ def _expected_durations(t_base, distribution, sigma_ratio):
 def _evaluate_stochastic_value(data, samples, distribution, sigma_ratio, solver, rp_solution=None):
     rp_solution = rp_solution or _solve_model(data, samples, solver)
     expected = _expected_durations(data["durations"], distribution, sigma_ratio)
+    print(f"\n[{distribution}] Deterministic solution", flush=True)
     deterministic_solution = _solve_model(data, expected[np.newaxis, :, :], solver)
     fixed_y = {e: round(pulp.value(deterministic_solution["Y"][e])) for e in data["equipement_id"]}
+    print(f"[{distribution}] EEV evaluation", flush=True)
     eev_solution = _solve_model(data, samples, solver, fixed_y=fixed_y)
     rp = float(rp_solution["objective"])
     eev = float(eev_solution["objective"])
@@ -352,7 +360,9 @@ def stochastic_optimization(
 
     data = _load_data(data_dir)
     rng = np.random.default_rng(seed)
+    print(f"\nStochastic optimization: {distribution}, {n_scenarios} scenarios", flush=True)
     sampled = generate_scenarios(data["durations"], n_scenarios, distribution, sigma_ratio, rng)
+    print("[RP] Stochastic solution", flush=True)
     rp_solution = _solve_model(data, sampled, solver)
     selected_metrics = _evaluate_stochastic_value(
         data, sampled, distribution, sigma_ratio, solver, rp_solution=rp_solution
