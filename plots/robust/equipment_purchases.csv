@@ -1,0 +1,25 @@
+run,theta,gamma,equipment,quantity
+main,1.0,1.7320508075688772,5 axis robot-S1,8.0
+main,1.0,1.7320508075688772,5 axis robot-S2,4.0
+main,1.0,1.7320508075688772,5 axis robot-S3,5.0
+sensitivity,0.0,0.0,5 axis robot-S1,7.0
+sensitivity,0.0,0.0,5 axis robot-S2,0.0
+sensitivity,0.0,0.0,5 axis robot-S3,4.0
+sensitivity,0.2886751345948129,0.5,5 axis robot-S1,8.0
+sensitivity,0.2886751345948129,0.5,5 axis robot-S2,0.0
+sensitivity,0.2886751345948129,0.5,5 axis robot-S3,4.0
+sensitivity,0.5773502691896258,1.0,5 axis robot-S1,8.0
+sensitivity,0.5773502691896258,1.0,5 axis robot-S2,2.0
+sensitivity,0.5773502691896258,1.0,5 axis robot-S3,5.0
+sensitivity,0.8660254037844387,1.5,5 axis robot-S1,8.0
+sensitivity,0.8660254037844387,1.5,5 axis robot-S2,3.0
+sensitivity,0.8660254037844387,1.5,5 axis robot-S3,4.0
+sensitivity,1.1547005383792517,2.0,5 axis robot-S1,7.0
+sensitivity,1.1547005383792517,2.0,5 axis robot-S2,4.0
+sensitivity,1.1547005383792517,2.0,5 axis robot-S3,5.0
+sensitivity,1.4433756729740645,2.5,5 axis robot-S1,9.0
+sensitivity,1.4433756729740645,2.5,5 axis robot-S2,3.0
+sensitivity,1.4433756729740645,2.5,5 axis robot-S3,5.0
+sensitivity,1.7320508075688774,3.0,5 axis robot-S1,14.0
+sensitivity,1.7320508075688774,3.0,5 axis robot-S2,0.0
+sensitivity,1.7320508075688774,3.0,5 axis robot-S3,5.0
