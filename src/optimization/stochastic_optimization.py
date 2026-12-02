@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import json
 from time import perf_counter
 import warnings
 
@@ -598,6 +599,21 @@ def stochastic_optimization(
         label=f"RP main n={n_scenarios}",
     )
 
+    # save first-stage purchases
+    purchases = {
+        str(e): int(round(pulp.value(rp["Y"][e])))
+        for e in data["equipement_id"]
+    }
+    (out / "first_stage_policy.json").write_text(
+        json.dumps({"stochastic": purchases}, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    pd.DataFrame([
+        {"equipment": e, "quantity": purchases[str(e)]}
+        for e in data["equipement_id"]
+    ]).to_csv(out / "equipment_purchases.csv", index=False)
+    print("Saved stochastic first-stage purchases", flush=True)
+
     metrics = {
         "RP": rp["objective"],
         "EEV": np.nan,
@@ -734,6 +750,7 @@ def stochastic_optimization(
         "F": rp["F"],
         "M": rp["M"],
         "objective": rp["objective"],
+        "policy": purchases,
         "metrics": metrics,
         "convergence": convergence,
         "status": rp["status"],

@@ -4,8 +4,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 import os
+import json
+from pathlib import Path
 
-def deterministic_optimization(data_dir:str, with_plots=False, plots_dir:str|None=None):
+def deterministic_optimization(data_dir:str, with_plots=False, plots_dir:str|None=None, solver=None):
     # data loading
     equipements = pd.read_excel(data_dir, "Equipements", index_col=0)
     generic = pd.read_excel(data_dir, "Generic", index_col=0)
@@ -25,12 +27,12 @@ def deterministic_optimization(data_dir:str, with_plots=False, plots_dir:str|Non
     takt = generic[generic.index=="Takt"]['Value'].values
     horizon = generic[generic.index=="Horizon"]['Value'].values
     lost_sale_penalty = generic[generic.index=="LostSalePenalty"]['Value'].values
-    years = list(range(1, duration_operation_year.shape[1] + 1))
     duration_year_seconds = 24*3600*365
     # operations
     resource_group = operations['Resource Group'].unique()
     operation = operations.index.unique().to_list()
     duration_operation_year = operations.iloc[:, 1:].values
+    years = list(range(1, duration_operation_year.shape[1] + 1))
 
     # problem formulation
     problem = pulp.LpProblem("Assembly Line", sense=pulp.LpMinimize)
@@ -67,18 +69,31 @@ def deterministic_optimization(data_dir:str, with_plots=False, plots_dir:str|Non
         for y in years:
             problem += M[y] >= (1/takt[0]) - F[g][y]
 
-    # solving the problem
-    solver = pulp.GUROBI_CMD()
-    problem.solve()
-    problem.solve(solver)
-    print(f"Problem status: {problem.status}")
-    for var in problem.variables():
-        print(f" {var.name}: {var.value()}")
+    # solve once
+    active_solver = solver if solver is not None else pulp.GUROBI_CMD(msg=False)
+    problem.solve(active_solver)
+    if not problem.variables() or not all(v.varValue is not None for v in problem.variables()):
+        raise RuntimeError("no solution returned by the solver")
+    if not problem.valid(eps=1e-5):
+        raise RuntimeError("solver returned an infeasible solution")
 
-    print(f"Objective function: {problem.objective.value()}")
+    output_dir = Path(plots_dir or "plots/deterministic")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    purchases = {str(e): int(round(pulp.value(Y[e]))) for e in equipement_id}
+    (output_dir / "first_stage_policy.json").write_text(
+        json.dumps({"nominal": purchases}, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    pd.DataFrame([
+        {"equipment": e, "quantity": purchases[str(e)]}
+        for e in equipement_id
+    ]).to_csv(output_dir / "equipment_purchases.csv", index=False)
+    print(f"deterministic: {pulp.LpStatus[problem.status]} | "
+          f"objective={pulp.value(problem.objective):,.2f}")
 
     # plots
     if with_plots:
+        plots_dir = str(output_dir)
         sns.set_theme(style="whitegrid")
         ## number of equipments purshased
         y_data = {e: Y[e].varValue for e in equipement_id if Y[e].varValue and Y[e].varValue > 0}
@@ -122,3 +137,14 @@ def deterministic_optimization(data_dir:str, with_plots=False, plots_dir:str|Non
         plt.savefig(os.path.join(plots_dir, "maximum_deviation_from_production_target.png"), dpi=150)
         plt.close()
 
+
+    return {
+        "model": problem,
+        "Y": Y,
+        "X": X,
+        "F": F,
+        "M": M,
+        "objective": float(pulp.value(problem.objective)),
+        "policy": purchases,
+        "status": pulp.LpStatus[problem.status],
+    }
