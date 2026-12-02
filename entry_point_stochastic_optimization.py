@@ -16,7 +16,7 @@ def main():
     base_solver = pulp.GUROBI_CMD(
         msg=True,
         timeLimit=1800,
-        gapRel=0.005,
+        gapRel=0.001,
         warmStart=True,
     )
 

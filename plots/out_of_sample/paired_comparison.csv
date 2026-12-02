@@ -1,0 +1,5 @@
+method,mean_cost_diff_vs_nominal,fraction_cheaper_than_nominal
+robust_gamma_1,-949.7279505307341,1.0
+robust_gamma_2,-832.1193850682895,1.0
+robust_gamma_3,-275.3796379267632,0.946
+stochastic,-886.4599567627588,1.0

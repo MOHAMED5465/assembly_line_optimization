@@ -167,8 +167,12 @@ def _plots(summary, scenario_results, frequency_results, output_dir):
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(max(8, len(labels) * 1.5), 4.5))
-    ax.boxplot([scenario_results.loc[scenario_results.method == name, "total_cost"]
-                for name in labels], labels=labels, showfliers=False)
+    ax.boxplot(
+        [scenario_results.loc[scenario_results.method == name, "total_cost"]
+        for name in labels],
+        tick_labels=labels,
+        showfliers=False
+    )
     ax.tick_params(axis="x", labelrotation=20)
     ax.set_ylabel("Out-of-sample total cost")
     ax.set_title("Cost distribution across test scenarios")

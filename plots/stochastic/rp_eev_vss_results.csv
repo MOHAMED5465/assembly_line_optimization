@@ -1,2 +1,2 @@
 file,n_scenarios,distribution,seed,RP,EEV,VSS_estimate,RP_status,RP_time_seconds,RP_mip_gap,EEV_status,EEV_time_seconds,EEV_mip_gap
-C:\Users\MOHAMED\Desktop_Local\3a_maori\ue_b_optimisation_dans_incertain\project\data\ToyCar_StudentProject.xlsx,140,uniform,42,5574.454743754902,5527.351680229419,-47.10306352548287,Optimal,1801.6524957999936,,Optimal,5.25999980000779,
+C:\Users\MOHAMED\Desktop_Local\3a_maori\ue_b_optimisation_dans_incertain\assembly_line_optimization\data\ToyCar_StudentProject.xlsx,140,uniform,42,5574.454687051538,5527.351680229419,-47.103006822118914,Optimal,1801.2372496000025,,Optimal,4.293919099960476,

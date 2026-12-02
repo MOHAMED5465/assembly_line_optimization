@@ -1,0 +1,27 @@
+{
+  "nominal": {
+    "5 axis robot-S1": 7,
+    "5 axis robot-S2": 0,
+    "5 axis robot-S3": 4
+  },
+  "stochastic": {
+    "5 axis robot-S1": 2,
+    "5 axis robot-S2": 0,
+    "5 axis robot-S3": 12
+  },
+  "robust_gamma_1": {
+    "5 axis robot-S1": 8,
+    "5 axis robot-S2": 2,
+    "5 axis robot-S3": 5
+  },
+  "robust_gamma_2": {
+    "5 axis robot-S1": 7,
+    "5 axis robot-S2": 4,
+    "5 axis robot-S3": 5
+  },
+  "robust_gamma_3": {
+    "5 axis robot-S1": 14,
+    "5 axis robot-S2": 0,
+    "5 axis robot-S3": 5
+  }
+}
