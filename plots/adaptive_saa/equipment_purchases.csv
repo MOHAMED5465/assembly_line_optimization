@@ -1,0 +1,7 @@
+method,delta,gamma,equipment,quantity
+adaptive_saa_delta_0.1_gamma_2,0.1,2,5 axis robot-S1,0
+adaptive_saa_delta_0.1_gamma_2,0.1,2,5 axis robot-S2,0
+adaptive_saa_delta_0.1_gamma_2,0.1,2,5 axis robot-S3,15
+adaptive_saa_delta_0.2_gamma_2,0.2,2,5 axis robot-S1,9
+adaptive_saa_delta_0.2_gamma_2,0.2,2,5 axis robot-S2,3
+adaptive_saa_delta_0.2_gamma_2,0.2,2,5 axis robot-S3,5

@@ -1,0 +1,3 @@
+method,delta,gamma,n_scenarios,distribution,seed,objective,capex_net,operating_cost,lost_sales_cost,time_seconds,status,mip_gap
+adaptive_saa_delta_0.1_gamma_2,0.1,2,140,uniform,42,5943.843176261337,4522.5,588.6285714285714,832.7146048336784,1803.1671570001636,Optimal,
+adaptive_saa_delta_0.2_gamma_2,0.2,2,140,uniform,42,6248.476343276586,5108.4,603.6928571428572,536.3834861344611,1805.6711110998876,Optimal,

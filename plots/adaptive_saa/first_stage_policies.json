@@ -1,0 +1,12 @@
+{
+  "adaptive_saa_delta_0.1_gamma_2": {
+    "5 axis robot-S1": 0,
+    "5 axis robot-S2": 0,
+    "5 axis robot-S3": 15
+  },
+  "adaptive_saa_delta_0.2_gamma_2": {
+    "5 axis robot-S1": 9,
+    "5 axis robot-S2": 3,
+    "5 axis robot-S3": 5
+  }
+}
